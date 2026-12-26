@@ -190,6 +190,51 @@ body{display:flex;justify-content:center;align-items:center;min-height:100dvh}
 .cover .badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .cover .badges span{font-size:12px;font-family:var(--serif);font-weight:700;color:var(--teal);background:rgba(255,253,246,.8);border:1px solid var(--line);border-radius:999px;padding:4px 10px;letter-spacing:.03em}
 .line{animation-duration:.38s}
+
+/* ====== 开放表达工作室：写一封家书 / 替杜甫回信 / 一句思念 ====== */
+.writeWrap{position:relative;z-index:3;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;padding:2px 16px 16px}
+.writeHead{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:2px 2px 6px}
+.writeHead .k{font-family:var(--serif);font-size:15px;color:var(--rust);font-weight:700;letter-spacing:.08em}
+.writeHead h2{margin:3px 0 0;font-family:var(--serif);font-weight:900;font-size:32px;color:var(--teal);letter-spacing:.04em;line-height:1.15}
+.writeHead .sub{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.55}
+.writeScrolStrip{flex:none;width:100%;height:58px;object-fit:cover;object-position:50% 52%;border-radius:12px;border:1px solid var(--line);margin:2px 0 10px;opacity:.97}
+.modeRow{flex:none;display:flex;gap:8px;overflow-x:auto;padding:1px 1px 8px;scrollbar-width:none}
+.modeRow::--webkit-scrollbar{display:none}
+.modecard{flex:none;width:148px;border:1.5px solid var(--line);background:rgba(255,253,246,.94);border-radius:14px;padding:9px 10px;cursor:pointer;text-align:left;transition:all .2s}
+.modecard .g{font-family:var(--serif);font-weight:900;font-size:14px;color:var(--rust);display:flex;align-items:center;gap:5px}
+.modecard .g i{font-style:normal;display:inline-flex;width:23px;height:23px;border-radius:50%;background:var(--mist);color:var(--teal);align-items:center;justify-content:center;font-size:12px;border:1px solid var(--teal2)}
+.modecard b{display:block;font-family:var(--serif);font-size:16.5px;color:var(--teal);margin-top:5px;font-weight:900;white-space:nowrap}
+.modecard small{display:block;font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.modecard.on{border-color:var(--teal);background:var(--mist);box-shadow:0 0 0 3px rgba(61,123,115,.14)}
+.modecard.on .g i{background:var(--teal);color:var(--sheet)}
+.letterCard{flex:none;background:rgba(255,253,246,.97);border:1px solid var(--line);border-radius:17px;padding:14px 15px 12px;box-shadow:0 9px 26px rgba(24,41,39,.08);position:relative}
+.letterCard .topLine{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
+.letterCard .topLine b{color:var(--teal);font-weight:700}
+.letterInput{display:block;width:100%;min-height:214px;border:none;outline:none;resize:none;background:repeating-linear-gradient(to-bottom,transparent 0,transparent 32px,rgba(207,218,211,.75) 33px);font-family:var(--serif);font-size:17px;line-height:33px;color:var(--ink);padding:4px 2px;margin:0}
+.letterInput::placeHolder{color:#9aa59e}
+.writeMeta{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:11.5px;color:var(--muted)}
+.writeMeta b{color:var(--rust);font-weight:700}
+.hintCard{margin-top:11px;background:rgba(221,235,228,.72);border-left:4px solid var(--teal2);border-radius:12px;padding:11px 13px}
+.hintCard h4{margin:0 0 5px;font-family:var(--serif);font-size:14.5px;color:var(--teal);font-weight:900;letter-spacing:.04em}
+.hintCard p{margin:3px 0;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.hintCard p b{color:var(--teal)}
+.writeKai{margin-top:7px;padding:8px 10px;border:1px dashed var(--teal2);border-radius:10px;font-family:var(--serif);font-size:13.5px;line-height:1.75;color:var(--ink2);background:rgba(255,253,246,.72)}
+.writeKai b{color:var(--rust);font-size:12px;font-family:var(--sans);letter-spacing:.06em;margin-right:5px}
+.writeBtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.writeBtns .btn{flex:1;min-width:160px;padding:13px 18px;font-size:17px;margin-top:0}
+.writeBtns .btn.full{flex:100%}
+.letterDone{position:relative;flex:none;background:linear-gradient(180deg,#fffdf6,#f6f0e2);border:1px solid var(--line);border-radius:17px;padding:17px 16px 20px;box-shadow:0 10px 28px rgba(24,41,39,.09);overflow:hidden}
+.letterDone::before{content:"";position:absolute;left:9px;top:9px;width:34px;height:34px;border:1.5px solid var(--gold);border-right:none;border-bottom:none;border-radius:8px 0 0 0;opacity:.55}
+.letterDone .k{text-align:center;font-family:var(--serif);font-size:12.5px;letter-spacing:.24em;color:var(--rust);font-weight:700}
+.letterDone h3{text-align:center;font-family:var(--serif);font-weight:900;font-size:29px;color:var(--teal);margin:4px 0 6px;letter-spacing:.06em}
+.letterDone .rule{width:46px;height:2.5px;background:var(--rust);margin:4px auto 10px}
+.letterDone .toFrom{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:var(--serif);font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:8px}
+.letterDone .toFrom b{color:var(--teal)}
+.letterBody{font-family:var(--serif);font-size:17px;line-height:2;color:var(--ink);white-space:pre-wrap;word-break:break-word;min-height:120px;padding:4px 3px 18px}
+.roundSeal{position:absolute;right:18px;bottom:15px;width:62px;height:62px;border-radius:50%;border:2px solid var(--rust);color:var(--rust);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);font-weight:900;font-size:15px;line-height:1.15;transform:rotate(-10deg);opacity:.8;background:rgba(255,253,246,.35)}
+.letterFeed{flex:none;margin-top:10px;background:rgba(221,235,228,.8);border-radius:13px;padding:11px 13px;border-left:4px solid var(--teal2)}
+.letterFeed b{display:block;font-family:var(--serif);font-size:13.5px;color:var(--teal);margin-bottom:3px}
+.letterFeed p{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -411,12 +456,12 @@ function renderCover(){
  v.append(el("div","kicker","沉浸式对话游戏 · 少年信使"));
  var h=el("h1","","长安一封信");v.append(h);
  v.append(el("div","sub","一封家书 · 四次望 · 一位白头诗人"));
- var bdg=el("div","badges");["四幕对话","六段影卷","十七幅画境","杜甫智能体"].forEach(function(x){bdg.append(el("span","",x))});v.append(bdg);
+ var bdg=el("div","badges");["四幕对话","六段影卷","十七幅画境","杜甫智能体","开放表达"].forEach(function(x){bdg.append(el("span","",x))});v.append(bdg);
  var p=el("p","","公元 757 年，春。长安城残破，烽烟未散。你是少年信使，怀里藏着一封从远方辗转而来的家书，收信人：困居城中的诗人杜甫。");
  v.append(p);
  var box=el("div","nameBox");var lb=el("label","","信使称呼");lb.setAttribute("for","nick");var inp=el("input");inp.id="nick";inp.maxLength=12;inp.placeholder="可不填 · 默认「少年信使」";inp.value=S.nick||"";box.append(lb);box.append(inp);v.append(box);
  var b=el("button","btn block","接过家书 · 入城");b.type="button";b.onclick=function(){S.nick=(inp.value||"").trim().slice(0,12);S.phase="prologue";save();render()};v.append(b);
- v.append(el("div","tip","玩法：听对话 → 替少年信使作选择 → 四幕集齐四种写法 → 拼出《春望手记》→ 与杜甫智能体对话。可看影卷、点开画境，约 6–8 分钟，可重玩。"));
+ v.append(el("div","tip","玩法：听对话 → 替少年信使作选择 → 四幕集齐四种写法 → 拼出《春望手记》→ 与杜甫智能体对话。可看影卷、点开画境，终章还能写一封家书，约 6–10 分钟，可重玩。"));
  view.append(v);
 }
 
@@ -553,7 +598,8 @@ function renderCert(){
  cert.append(el("div","date","公元 757 年 · 春 · 长安 ｜ 现代教育技术微课《四望家国》"));
  cert.append(el("div","scoreline","四望一次读准 "+n+" / 4 · 重想后读准 "+(S.wrong||0)+" 次 · 等级 "+grade));
  sc.append(cert);sc.append(renderClipCard(5));
- var chatBtn=el("button","btn block gold","与杜甫智能体对话 · 再问诗人几句");chatBtn.type="button";chatBtn.onclick=function(){S.phase="chat";if(!S.chat||!S.chat.length)S.chat=[{r:"du",t:duWelcom()}];S.chatCount=S.chatCount||0;chatBusy=false;save();render()};sc.append(chatBtn);
+ var letterBtn=el("button","btn block gold","开放表达 · 提笔写一封家书／替杜甫回信／写一句思念");letterBtn.type="button";letterBtn.onclick=function(){S.phase="write";if(!S.letters)S.letters={};if(!S.writeMode)S.writeMode="A";save();render()};sc.append(letterBtn);
+ var chatBtn=el("button","btn block","与杜甫智能体对话 · 再问诗人几句");chatBtn.type="button";chatBtn.onclick=function(){S.phase="chat";if(!S.chat||!S.chat.length)S.chat=[{r:"du",t:duWelcom()}];S.chatCount=S.chatCount||0;chatBusy=false;save();render()};sc.append(chatBtn);
  var copy=el("button","btn block","复制我的《春望手记》");copy.type="button";copy.onclick=function(){copyText()};sc.append(copy);
  var again=el("button","btn block ghison"?"btn block ghustB":"btn block ghustB","重新入城 · 再走一遭");again.type="button";again.onclick=function(){clearSave();S=fresh();selPair.line=null;showGain=false;render()};sc.append(again);
  sc.append(el("div","footer","《四望家国》微课配套 · 沉浸式对话游戏《长安一封信》"));
@@ -591,6 +637,72 @@ function renderProGallery(){
  var box=el("div","");box.append(el("div","galleryTitle","序章人物 · 左右滑动 · 点图细看"));var row=el("div","gallery");
  PRO_GALLERY.forEach(function(it){var card=el("button","piccard");card.type="button";var im=el("img");im.src="assets/"+it[0]+".jpg";im.alt=it[1];card.append(im);var cap=el("div","cap");cap.append(el("b","",it[1]));cap.append(el("span","",it[2]));card.append(cap);card.onclick=function(){openLight("assets/"+it[0]+".jpg",it[1]+" · "+it[2])};row.append(card)});
  box.append(row);return box;
+}
+
+
+/* ---------- 开放表达工作室 · 写一封家书 / 替杜甫回信 / 一句思念 ---------- */
+var LETTER_MODES=[
+ {id:"A",gly:"笺",title:"写一封家书",sub:"以少年信使身份，给远方惦念的人写一封短信",to:"远方惦念你的人",from:function(){return identify()+" · 少年信使"},kai:"灯亮了，饭香了，门口的鞋还摆着……",holder:"从这里写起：娘，我在长安一切都好。今夜灯下写这几个字……",tips:["借一盏灯、一顿饭、一扇门说话，<b>让景替你报平安、说想念</b>。","不必长，三五句就好；写你最想那个人知道的一件小事。","这是开放表达，<b>没有标准答案</b>；真情比辞藻更重。"]},
+ {id:"B",gly:"回",title:"替杜甫写回信",sub:"若你是杜甫，收到这封抵万金的家书，会怎样回信？",to:"远方的家人",from:function(){return "杜甫 · 困居长安灯下"},kai:"见字如见面……",holder:"从这里写起：吾妻，信已收到，灯下展读再三。家中门前那棵树，可又发了新芽？",tips:["用杜甫的口吻：<b>沉静、温厚、牵挂着家人</b>。","可以回一句《春望》里的话，如“家书抵万金”“烽火连三月”。","写你的放心、惦记或嘱托；<b>不只是复述诗句，更是替诗人说话</b>。"]},
+ {id:"C",gly:"念",title:"写一句思念",sub:"任选一个诗中的意象，写一句你思念某人时的话",to:"你惦念的那个人",from:function(){return identify()+" · 少年信使"},kai:"灯亮了，饭香了，门口的鞋还摆着……",holder:"从这里写起：月又满了，窗台上那只旧杯，还替你留着。",tips:["意象要具体：<b>灯、月、簪、花、鸟、饭香、门口的鞋……</b>","不必出现“想念”二字，让一个看得见的东西替你说话。","一句也好，几句也好；<b>没有唯一句式</b>，你心里那一句最要紧。"]}
+];
+var IIMAGERY=["灯","月","花","树","门","鞋","饭","茶","酒","窗","雨","风","雪","星","云","山","河","草","木","信","衣","簪","白","路","街","城","墙","桥","船","鸟","烛","光","杯","香"];
+var FEELING=["想","念","盼","等","归","泪","暖","怕","爱","思","牵挂","平安"];
+function letterMode(id){for(var i=0;i<LETTER_MODES.length;i++)if(LETTER_MODES[i].id===id)return LETTER_MODES[i];return LETTER_MODES[0]}
+function detImagery(txt){var a=[];IIMAGERY.forEach(function(w){if(txt.indexOf(w)>=0&&a.indexOf(w)<0)a.push(w)});return a}
+function detFeeling(txt){var a=[];FEELING.forEach(function(w){if(txt.indexOf(w)>=0&&a.indexOf(w)<0)a.push(w)});return a}
+function letterLen(txt){return txt.replace(/\s/g,"").length}
+function letterFeedback(txt){
+ var im=detImagery(txt),fe=detFeeling(txt),n=letterLen(txt),out=[];
+ if(im.length){out.push("你写到了看得见的意象："+im.slice(0,5).join("、")+"——景里有情，收信的人会像亲眼看见。")}else{out.push("你的字很直白，心却到了。若愿意添一样看得见的东西——一盏灯、一阵饭香、门口的鞋——会更叫人眼热。")}
+ if(fe.length)out.push("字里也有情的温度，读得出你的惦念。")
+ if(n>=60){out.push("这一封不短，读信的人会舍不得一下看完。")}else{out.push("短短几句，也抵得上万金。")}
+ out.push("开放表达没有标准答案，真情就是好答案。")
+ return out.join("");
+}
+function renderWrite(){
+ topBars(true);view.append(artBlock("assets/cw3_scroll.jpg",true));
+ if(!S.letters)S.letters={};if(!S.writeMode)S.writeMode="A";var m=letterMode(S.writeMode);
+ var w=el("div","writeWrap");var hd=el("div","writeHead");var hb=el("div","");hb.append(el("div","k","开放表达 · 三选一 · 没有标准答案"));hb.append(el("h2","","提笔 · 写一封家书"));hb.append(el("div","sub","读了杜甫的信，现在轮到你了：选一种，把心里的那几句话写下来。"));hd.append(hb);var hbBack=el("button","ghost","回看手记");hbBack.type="button";hbBack.onclick=function(){S.phase="cert";save();render()};hd.append(hbBack);w.append(hd);
+ var bn=el("img","writeScrolStrip");bn.src="assets/cw3_scroll.jpg";bn.alt="素纸海棠手卷";w.append(bn);
+ var mr=el("div","modeRow");
+ LETTER_MODES.forEach(function(mm){var b=el("button","modecard"+(mm.id==m.id?" on":""));b.type="button";var g=el("div","g");g.append(el("i","",mm.gly));g.append(el("span","","家书 · "+mm.id));b.append(g);b.append(el("b","",mm.title));b.append(el("small","",mm.sub));b.onclick=function(){if(S.letters)S.letters[S.writeMode]=(document.getElementById("letterText")||{}).value||S.letters[S.writeMode]||"";S.writeMode=mm.id;save();render()};mr.append(b)});w.append(mr);
+ var card=el("div","letterCard");var top=el("div","topLine");top.append(el("b","","写信人："+m.from()));top.append(el("span","","收信人："+m.to));card.append(top);
+ var ta=el("textArea","letterInput");ta.id="letterText";ta.setAttribute("maxlength","300");ta.setAttribute("rows","7");ta.placeHolder=m.holder;ta.value=S.letters[m.id]||"";card.append(ta);
+ var meta=el("div","writeMeta");var mleft=el("span","","写给你惦念的人 · 不必长，只要真");var mright=el("span","");var mmb=el("b","","0");mright.append(mmb);mright.append(el("span",""," / 300 字"));meta.append(mleft);meta.append(mright);card.append(meta);
+ ta.oninput=function(){S.letters[m.id]=ta.value;mmb.textContent=String(ta.value.length);save()};mmb.textContent=String((S.letters[m.id]||"").length);
+ var hint=el("div","hintCard");hint.append(el("h4","","写法小锦囊 · 你可以这样想"));m.tips.forEach(function(x){var p=el("p","");p.innerHTML=x;hint.append(p)});var kai=el("div","writeKai");kai.append(el("b","","开头示例"));kai.append(el("span","",m.kai));hint.append(kai);
+ var btns=el("div","writeBtns");var seal=el("button","btn gold full","封好这封信 · 收进《春望手记》");seal.type="button";seal.onclick=function(){S.letters[m.id]=ta.value;var txt=(ta.value||"").replace(/^\s+|\s+$/g,"");if(letterLen(txt)<4){showToast("再写一句吧，让收信人听见你的声音");return}S.letters[m.id]=txt;S.letterView=m.id;S.phase="letterview";playChime(true);save();render()};btns.append(seal);var backL=el("button","btn ghostB full","先回看《春望手记》");backL.type="button";backL.onclick=function(){S.letters[m.id]=ta.value;S.phase="cert";save();render()};btns.append(backL);
+ card.append(hint);w.append(card);w.append(btns);view.append(w);
+}
+function renderLetterShow(){
+ topBars(true);view.append(artBlock("assets/cw3_read.jpg",false));
+ if(!S.letters)S.letters={};if(!S.letterView)S.letterView="A";var m=letterMode(S.letterView);var txt=S.letters[m.id]||"";
+ var w=el("div","writeWrap");var hd=el("div","writeHead");var hb=el("div","");hb.append(el("div","k","开放表达 · 家书已成 · 没有标准答案"));hb.append(el("h2","",m.title+" · 已封好"));hb.append(el("div","sub","收信人："+m.to+"。这封信只留在你的手机上，也可以复制收藏。"));hd.append(hb);var bk=el("button","ghost","回看手记");bk.type="button";bk.onclick=function(){S.phase="cert";save();render()};hd.append(bk);w.append(hd);
+ var done=el("div","letterDone");done.append(el("div","k","长 安 一 封 信 · 抵 万 金"));done.append(el("h3","",m.title));done.append(el("div","rule",""));var tf=el("div","toFrom");tf.append(el("span","","写信人：<b>"+m.from()+"</b>"));tf.append(el("span","","收信人：<b>"+m.to+"</b>"));done.append(tf);done.append(el("div","letterBody",txt));done.append(el("div","roundSeal",(m.id=="C"?"诗心":"万金")));w.append(done);
+ var fd=el("div","letterFeed");fd.append(el("b","","读你的字 · 开放表达没有对错"));fd.append(el("p","",letterFeedback(txt)));w.append(fd);
+ var btns=el("div","writeBtns");var give=el("button","btn gold full","递给杜甫智能体 · 读我的家书");give.type="button";give.onclick=function(){giveLetterToDu()};btns.append(give);
+ var copyB=el("button","btn ghostB","复制这封家书");copyB.type="button";copyB.onclick=function(){copyLetterText(txt,m)};btns.append(copyB);
+ var again=el("button","btn ghostB","再写一封 · 换一种");again.type="button";again.onclick=function(){S.phase="write";save();render()};btns.append(again);w.append(btns);view.append(w);
+}
+function copyLetterText(txt,m){
+ var full="【"+m.title+"】\n致："+m.to+"\n——"+m.from()+"\n\n"+txt+"\n\n一切景语皆情语。\n《四望家国》·《长安一封信》开放表达";
+ function done(){showToast("已复制 · 把这封家书收藏起来吧")}
+ function old(){try{var t=document.createElement("textArea");t.value=full;document.body.append(t);t.select();document.execCommand("copy");t.remove();done()}catch(e){showToast("请长按信纸截图收藏")}}
+ try{if(navigator.clipbord&&navigator.clipbord.writeText){navigator.clipbord.writeText(full).then(done,old)}else old()}catch(e){old()}
+}
+function duReviewLetter(txt,id){
+ var im=detImagery(txt),fe=detFeeling(txt);var open="（把你的"+(id=="B"?"回信":"家书")+"捧到灯下，慢慢读了一遍）";
+ var ref=im.length?"你写到了“"+im.slice(0,4).join("、")+"”。这些东西看得见、摸得着，读信的人会像亲眼看见。":"你的字不事雕饰，心却到了。若还愿意添一样看得见的东西——一盏灯、一阵饭香、门口一双鞋——会更叫人眼热。";
+ if(id=="B")return open+"难为你替我写这封回信。"+ref+"你写的不是我的原话，却写出了我的口气，这份体贴比辞藻更贵重。好，这封回信，我收在灯下。";
+ if(id=="C")return open+"这一句思念，不在字多。"+ref+(fe.length?"字里有情的温度，我听得见。":"情不一定挂在嘴上，藏在那个东西里也好。")+"一句写心，便是好答案。";
+ return open+ref+"家书之所以抵万金，不在辞藻，而在有人正等着读它。烽火连三月，你这一封，我替你收在灯下。";
+}
+function giveLetterToDu(){
+ if(!S.letters)S.letters={};var id=S.letterView||"A",txt=S.letters[id]||"";var m=letterMode(id);
+ S.phase="chat";if(!S.chat||!S.chat.length)S.chat=[{r:"du",t:duWelcom()}];
+ var lead=id=="B"?"杜先生，我替您写了一封回信，想请您看看：":(id=="C"?"杜先生，我写了一句思念的话，想请您听听：":"杜先生，我也写了一封家书，想递给您读读：");
+ S.chat.push({r:"me",t:lead+"\n"+txt});S.chat.push({r:"du",t:duReviewLetter(txt,id)});S.chatCount=(S.chatCount||0)+1;chatBusy=false;save();render();
 }
 
 /* ---------- 杜甫智能体 · 自由对话页 ---------- */
@@ -641,7 +753,7 @@ function render(){
  else if(S.phase=="act"){
    var v=el("div","screen"); // renderAct appends directly to view; wrap via container not required
    renderAct();
- } else if(S.phase=="pairs"){renderPairs()} else if(S.phase=="cert"){renderCert()} else if(S.phase=="chat"){renderChat()}
+ } else if(S.phase=="pairs"){renderPairs()} else if(S.phase=="cert"){renderCert()} else if(S.phase=="chat"){renderChat()} else if(S.phase=="write"){renderWrite()} else if(S.phase=="letterview"){renderLetterShow()}
  // 入场统一动画
  // 入场动画交给各场景元素，不阻止首帧显示
  if(S.phase=="act"){var sc=view.querySelectorAll(".scrol").item(0)||view.querySelector(".scrol");}
