@@ -31,7 +31,7 @@ body{display:flex;justify-content:center;align-items:center;min-height:100dvh}
 .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 20px 22px;scrollbar-width:none}
 .scroll::--webkits-scrollbar{display:none}
 /* 封面 */
-.cover{justify-content:flex-end;min-height:100%;padding:0 22px 32px;display:flex;flex-direction:column;position:relative;z-index:3}
+.cover{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;justify-content:flex-end;padding:0 22px 16px;display:flex;flex-direction:column;position:relative;z-index:3}
 .cover .kicker{font-family:var(--serif);font-size:16px;color:var(--rust);font-weight:700;letter-spacing:.08em;margin-bottom:8px}
 .cover h1{font-family:var(--serif);font-weight:900;font-size:clamp(56px,16vw,84px);line-height:1.05;margin:0;color:var(--teal);letter-spacing:.04em;text-shadow:0 2px 0 rgba(255,253,246,.8)}
 .cover .sub{font-family:var(--serif);font-weight:700;font-size:clamp(19px,5vw,25px);color:var(--ink2);margin:12px 0 0;letter-spacing:.03em}
@@ -185,6 +185,11 @@ body{display:flex;justify-content:center;align-items:center;min-height:100dvh}
 .clipcard:active{transform:scale(.99)}
 .lightbox video{max-width:min(92vw,460px);max-height:58dvh;border-radius:16px;border:3px solid rgba(255,253,246,.8);background:#0e1c1a;box-shadow:0 18px 50px rgba(0,0,0,.4);display:block}
 .certArt{display:block;width:100%;height:88px;object-fit:cover;object-position:50% 50%;border-radius:11px;margin:9px 0 5px;border:1px solid var(--line)}
+
+/* ====== 细节打磨：封面能力徽章、更快对白呈现、持久推荐问题 ====== */
+.cover .badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.cover .badges span{font-size:12px;font-family:var(--serif);font-weight:700;color:var(--teal);background:rgba(255,253,246,.8);border:1px solid var(--line);border-radius:999px;padding:4px 10px;letter-spacing:.03em}
+.line{animation-duration:.38s}
 </style>
 </head>
 <body>
@@ -326,7 +331,7 @@ GINFO.push({r:/最爱|最喜欢|最得意|最满?意|最挂心|哪一?句.*(喜�
 GINFO.push({r:/少年|学生|后人|年轻人|孩子|忠告|寄语|对.*说/,f:function(){return "我想对少年们说：多读诗，也多在生活里看一看。先学会看见——看见草木，看见别人的难处，看见自己心里的颤动。把真情写得具体，你的句子也会有人记得。"}});
 GINFO.push({r:/战|打仗|兵|朝廷|皇帝|当官|做官|仕途|仕途/,f:function(){return "战乱里，最苦的是百姓。我也曾想致君尧舜，让风俗再淳厚些；可如今只盼烽烟早息，人人能有家可归。"}});
 var DU_SMALL="（抬眼从白发下望过来）";
-var DU_QUICK=["您为什么写「山河在」？","您现在最想家吗？","您能教我怎么写诗吗？","这支簪为什么插不稳？","您怕不怕这乱世？"];
+var DU_QUICK=["您为什么写「山河在」？","您现在最想家吗？","您能教我怎么写诗吗？","这支簪为什么插不稳？","您怕不怕这乱世？","您最爱自己哪句诗？","您想对少年说什么？"];
 var chatBusy=false;
 
 function duWelcom(){
@@ -347,7 +352,7 @@ function duReply(input){
  return "“"+short+"”——我听见了。困居长安久了，难得有少年肯与我这样闲话。你说的，我记在心里；若想问诗，就问《春望》里哪一句最让你挂心。";
 }
 function renderGallery(i){
- var box=el("div","");box.append(el("div","galleryTitle","随幕画境 · 点图细看"));
+ var box=el("div","");box.append(el("div","galleryTitle","随幕画境 · 左右滑动 · 点图细看"));
  var row=el("div","gallery");
  GALLERY[i].forEach(function(it){var card=el("button","piccard");card.type="button";var im=el("img");im.src="assets/"+it[0]+".jpg";im.alt=it[1];card.append(im);var cap=el("div","cap");cap.append(el("b","",it[1]));cap.append(el("span","",it[2]));card.append(cap);card.onclick=function(){openLight("assets/"+it[0]+".jpg",it[1]+" · "+it[2])};row.append(card)});
  box.append(row);return box;
@@ -388,7 +393,7 @@ function artBlock(key, topVeil){
 function topBars(showRestart){restartBtn.style.display=showRestart?"inline-block":"none"}
 function scrollPad(){return el("div","scrol")}
 function addLines(box, lines, gap){
- lines.forEach(function(L,idx){var d=el("div","line "+L.who);d.style.animationDelay=(idx*0.28)+"s";d.append(el("span","who",whoLabel(L.who)));var s=el("div","said");s.textContent=L.t.replace(/你/g,"你");d.append(s);box.append(d)});
+ lines.forEach(function(L,idx){var d=el("div","line "+L.who);d.style.animationDelay=(idx*0.14)+"s";d.append(el("span","who",whoLabel(L.who)));var s=el("div","said");s.textContent=L.t.replace(/你/g,"你");d.append(s);box.append(d)});
 }
 function whoLabel(w){return w=="du"?"杜甫":w=="you"?"你":w=="nar"?"旁白":"守门人"}
 function stepsBar(cur){
@@ -406,11 +411,12 @@ function renderCover(){
  v.append(el("div","kicker","沉浸式对话游戏 · 少年信使"));
  var h=el("h1","","长安一封信");v.append(h);
  v.append(el("div","sub","一封家书 · 四次望 · 一位白头诗人"));
+ var bdg=el("div","badges");["四幕对话","六段影卷","十七幅画境","杜甫智能体"].forEach(function(x){bdg.append(el("span","",x))});v.append(bdg);
  var p=el("p","","公元 757 年，春。长安城残破，烽烟未散。你是少年信使，怀里藏着一封从远方辗转而来的家书，收信人：困居城中的诗人杜甫。");
  v.append(p);
  var box=el("div","nameBox");var lb=el("label","","信使称呼");lb.setAttribute("for","nick");var inp=el("input");inp.id="nick";inp.maxLength=12;inp.placeholder="可不填 · 默认「少年信使」";inp.value=S.nick||"";box.append(lb);box.append(inp);v.append(box);
  var b=el("button","btn block","接过家书 · 入城");b.type="button";b.onclick=function(){S.nick=(inp.value||"").trim().slice(0,12);S.phase="prologue";save();render()};v.append(b);
- v.append(el("div","tip","玩法：听对话 → 每次替少年信使作一个选择 → 四幕集齐四种写法 → 亲手拼出你的《春望手记》。约 6 分钟，可重玩。"));
+ v.append(el("div","tip","玩法：听对话 → 替少年信使作选择 → 四幕集齐四种写法 → 拼出《春望手记》→ 与杜甫智能体对话。可看影卷、点开画境，约 6–8 分钟，可重玩。"));
  view.append(v);
 }
 
@@ -582,7 +588,7 @@ function openClip(src,poster,title){
  app.append(lb);try{v.play()}catch(e){}
 }
 function renderProGallery(){
- var box=el("div","");box.append(el("div","galleryTitle","序章人物 · 点图细看"));var row=el("div","gallery");
+ var box=el("div","");box.append(el("div","galleryTitle","序章人物 · 左右滑动 · 点图细看"));var row=el("div","gallery");
  PRO_GALLERY.forEach(function(it){var card=el("button","piccard");card.type="button";var im=el("img");im.src="assets/"+it[0]+".jpg";im.alt=it[1];card.append(im);var cap=el("div","cap");cap.append(el("b","",it[1]));cap.append(el("span","",it[2]));card.append(cap);card.onclick=function(){openLight("assets/"+it[0]+".jpg",it[1]+" · "+it[2])};row.append(card)});
  box.append(row);return box;
 }
@@ -595,7 +601,7 @@ function sendChat(text){
  var inp=document.getElementById("chatInput");if(!inp)return;if(chatBusy)return;
  var t=String(text!==null?text:inp.value||"").trim().slice(0,80);if(!t)return;
  var log=document.getElementById("chatLog");if(!log)return;
- var quick=document.getElementById("chatQuick");if(quick)quick.remove();
+
  inp.value="";chatBusy=true;S.chat=S.chat||[];
  S.chat.push({r:"me",t:t});save();addBub(log,"me",t);
  var tp=addBub(log,"du","杜甫正低头沉吟……");tp.classList.add("typing");
@@ -615,7 +621,7 @@ function renderChat(){
  var log=el("div","chatLog");log.id="chatLog";wrap.append(log);
  if(!S.chat||!S.chat.length)S.chat=[{r:"du",t:duWelcom()}];
  S.chat.forEach(function(m){addBub(log,m.r,m.t)});
- if((S.chatCount||0)<1){
+ if(true){
    var quick=el("div","chatQuick");quick.id="chatQuick";
    DU_QUICK.forEach(function(q){var b=el("button","qchip",q);b.type="button";b.onclick=function(){sendChat(q)};quick.append(b)});wrap.append(quick);
  }
