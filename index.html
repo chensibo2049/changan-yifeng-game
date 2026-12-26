@@ -174,6 +174,17 @@ body{display:flex;justify-content:center;align-items:center;min-height:100dvh}
 .chatNote{flex:none;text-align:center;font-size:11px;color:var(--muted);line-height:1.55;padding:7px 6px 0}
 .btn.gold{background:var(--rust);box-shadow:0 7px 18px rgba(174,75,56,.2)}
 .btn.gold:hover{background:#923c2c}
+
+/* ====== 影卷：六段可点播的意境短片 + 手记卷首图 ====== */
+.clipcard{position:relative;display:block;width:100%;border:none;margin:12px 0 2px;padding:0;background:var(--teal);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 8px 22px rgba(24,41,39,.16);text-align:left}
+.clipcard img{display:block;width:100%;height:172px;object-fit:cover;transform:scale(1.015);opacity:.97}
+.clipcard .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.clipcard .play i{font-style:normal;width:52px;height:52px;border-radius:50%;background:rgba(20,40,37,.72);color:#fffdf6;display:flex;align-items:center;justify-content:center;font-size:20px;padding-left:4px;border:1.5px solid rgba(255,253,246,.88);box-shadow:0 4px 16px rgba(0,0,0,.22)}
+.clipcard .lbl{position:absolute;left:0;bottom:0;width:100%;padding:26px 13px 9px;background:linear-gradient(0deg,rgba(13,32,30,.84),transparent);color:var(--sheet);font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:flex-end;gap:6px}
+.clipcard .lbl small{font-family:var(--sans);font-weight:400;font-size:11px;opacity:.9;white-space:nowrap}
+.clipcard:active{transform:scale(.99)}
+.lightbox video{max-width:min(92vw,460px);max-height:58dvh;border-radius:16px;border:3px solid rgba(255,253,246,.8);background:#0e1c1a;box-shadow:0 18px 50px rgba(0,0,0,.4);display:block}
+.certArt{display:block;width:100%;height:88px;object-fit:cover;object-position:50% 50%;border-radius:11px;margin:9px 0 5px;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -277,6 +288,19 @@ var GALLERY=[
  [["yi_hua","花","花瓣上滚着露珠，像泪"],["yi_niao","鸟","枝头小鸟受惊，振翅飞离"]],
  [["yi_feng","烽火","城头烽火台，青烟一线"],["yi_shu","家书","案上一封素白家书，孤灯微暖"]],
  [["yi_baitou","白头","白发如霜，越搔越短"],["yi_fazan","发簪","一支玉簪，却插不稳"]]
+];
+GALLERY[0].push(["cw3_grass","砖缝草","残墙砖缝里钻出嫩绿新草，青得发亮"]);
+GALLERY[1].push(["cw3_dew","花上露","花瓣上一滴露珠，将落未落像泪"]);
+GALLERY[2].push(["cw3_read","灯下读信","孤灯下，白头人捧读远方家书"]);
+GALLERY[3].push(["cw3_pin","手与簪","苍老的手扶簪，欲插又滑落"]);
+var PRO_GALLERY=[["cw3_guard","守门人","长戟横在城门前，守了多年烽烟"],["cw3_youth","少年信使","把家书护在怀里，向城门走去"],["cw3_dufu","杜甫","白头清瘦，困居长安的诗人"]];
+var CLIPSN=[
+ ["clip_ru.mp4","cw3_youth.jpg","序章影卷 · 城门入戏","长戟横门，少年护信而来"],
+ ["clip_jing.mp4","hero_jing.jpg","第一幕影卷 · 望景","残城野草，山河依旧"],
+ ["clip_wu.mp4","hero_wu.jpg","第二幕影卷 · 望物","露珠如泪，花鸟惊心"],
+ ["clip_jia.mp4","cw3_read.jpg","第三幕影卷 · 望家","孤灯读信，一纸万金"],
+ ["clip_ji.mp4","cw3_pin.jpg","第四幕影卷 · 望己","白发扶簪，不胜其愁"],
+ ["clip_end.mp4","cw3_dawn.jpg","终章影卷 · 春月出城","春月照城，黎明在手"]
 ];
 var GINFO=[
  {r:/你是谁|智能体|机器人|真人吗|你是ai|你是Ai/,f:function(){return "我并非真身，只是借这一方寸屏与你说话的智能体。若你问我《春望》与长安，我愿意把心里话都告诉你。"}},
@@ -402,7 +426,7 @@ function renderPrologue(){
   {who:"you",t:"一封家书。我要送到杜甫先生手里。"},
   {who:"other",t:"杜甫？那个白头诗人。他在城里望了三天了。进去吧——回来告诉我，这破城，春天凭什么还在。"}
  ]);
- sc.append(card);
+ sc.append(card);sc.append(renderClipCard(0));sc.append(renderProGallery());
  var foot=el("div","actfooter");var b=el("button","btn block","走进城门 · 去见杜甫");b.type="button";b.onclick=function(){S.phase="act";save();render()};foot.append(b);view.append(sc);view.append(foot);
 }
 
@@ -411,7 +435,7 @@ function renderAct(){
  topBars(true);var i=S.phase=="act"?S.act||0:0;act=ACTS[i];view.append(artBlock(act.img,true));
  view.append(stepsBar(i));
  var sc=scrollPad();var d=el("div","sceneHead");d.append(el("div","tagline",act.no+" · 第 "+(i+1)+" 站"));d.append(el("h2","",act.title));d.append(el("div","place",act.place));sc.append(d);
- var card=el("div","card talk");addLines(card,act.script);sc.append(card);sc.append(renderGallery(i));
+ var card=el("div","card talk");addLines(card,act.script);sc.append(card);sc.append(renderClipCard(i+1));sc.append(renderGallery(i));
  var work=el("div","");work.id="dyn";sc.append(work);view.append(sc);view.append(el("div","actfooter", ""));
  if(S.empatched===undefined)S.empatched={};
  // 先看情绪回应（第四幕）
@@ -504,6 +528,7 @@ function renderCert(){
  var d=el("div","sceneHead");d.append(el("div","tagline","终章 · 手记已成"));d.append(el("h2","","少年信使的四望"));sc.append(d);
  var cert=el("div","cert");
  cert.append(el("div","ksmall","长 安 一 封 信"));
+ var ca=el("img","certArt");ca.src="assets/cw3_scroll.jpg";ca.alt="素纸手卷与海棠";cert.append(ca);
  cert.append(el("h2","","春望手记"));
  cert.append(el("div","rule",""));
  cert.append(el("div","toLine","今有少年信使"));cert.append(el("div","toName",identify()));cert.append(el("div","toLine","于公元 757 年春入长安，历四望，送家书"));
@@ -521,7 +546,7 @@ function renderCert(){
  cert.append(el("div","sealLine","一切景语皆情语"));
  cert.append(el("div","date","公元 757 年 · 春 · 长安 ｜ 现代教育技术微课《四望家国》"));
  cert.append(el("div","scoreline","四望一次读准 "+n+" / 4 · 重想后读准 "+(S.wrong||0)+" 次 · 等级 "+grade));
- sc.append(cert);
+ sc.append(cert);sc.append(renderClipCard(5));
  var chatBtn=el("button","btn block gold","与杜甫智能体对话 · 再问诗人几句");chatBtn.type="button";chatBtn.onclick=function(){S.phase="chat";if(!S.chat||!S.chat.length)S.chat=[{r:"du",t:duWelcom()}];S.chatCount=S.chatCount||0;chatBusy=false;save();render()};sc.append(chatBtn);
  var copy=el("button","btn block","复制我的《春望手记》");copy.type="button";copy.onclick=function(){copyText()};sc.append(copy);
  var again=el("button","btn block ghison"?"btn block ghustB":"btn block ghustB","重新入城 · 再走一遭");again.type="button";again.onclick=function(){clearSave();S=fresh();selPair.line=null;showGain=false;render()};sc.append(again);
@@ -541,6 +566,26 @@ function playChime(good){
  try{var A=boss();if(!A)return;if(!actx)actx=new A();if(actx.state=="susbended")actx.resume();var t=actx.currentTime;var ns=good?[523.25,659.25,783.99]:[329.63];ns.forEach(function(f,k){var o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.setValueAtTime(f,t+k*0.09);g.gain.setValueAtTime(0.0001,t+k*0.09);g.gain.exponentialRampToValueAtTime(0.08,t+k*0.09+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+k*0.09+0.9);o.connect(g);g.connect(actx.destination);o.start(t+k*0.09);o.stop(t+k*0.09+1)})}catch(e){}
 }
 
+
+
+/* ---------- 影卷卡片 / 视频灯箱 / 序章画廊 ---------- */
+function renderClipCard(i){
+ var c=CLIPSN[i];var b=el("button","clipcard");b.type="button";var im=el("img");im.src="assets/"+c[1];im.alt=c[2];b.append(im);
+ var pl=el("div","play");pl.append(el("i","","▶"));b.append(pl);
+ var lb=el("div","lbl");lb.append(el("span","",c[2]+" · "+c[3]));lb.append(el("small","","约7秒"));b.append(lb);
+ b.onclick=function(){openClip("assets/"+c[0],"assets/"+c[1],c[2]+" · "+c[3])};return b;
+}
+function openClip(src,poster,title){
+ var old=document.getElementById("lightbox");if(old)old.remove();
+ var lb=el("div","lightbox");lb.id="lightbox";var v=document.createElement("video");v.src=src;v.poster=poster;v.controls=true;v.muted=true;v.loop=true;v.playsInline=true;v.autoPlay=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.setAttribute("loop","");v.setAttribute("controls","");
+ lb.append(v);lb.append(el("div","lcap",title));var b=el("button","lclose","收卷返回");b.type="button";b.onclick=function(){try{v.pause()}catch(e){}lb.remove()};lb.append(b);
+ app.append(lb);try{v.play()}catch(e){}
+}
+function renderProGallery(){
+ var box=el("div","");box.append(el("div","galleryTitle","序章人物 · 点图细看"));var row=el("div","gallery");
+ PRO_GALLERY.forEach(function(it){var card=el("button","piccard");card.type="button";var im=el("img");im.src="assets/"+it[0]+".jpg";im.alt=it[1];card.append(im);var cap=el("div","cap");cap.append(el("b","",it[1]));cap.append(el("span","",it[2]));card.append(cap);card.onclick=function(){openLight("assets/"+it[0]+".jpg",it[1]+" · "+it[2])};row.append(card)});
+ box.append(row);return box;
+}
 
 /* ---------- 杜甫智能体 · 自由对话页 ---------- */
 function addBub(log,role,text){
@@ -562,9 +607,9 @@ function sendChat(text){
  },wait);
 }
 function renderChat(){
- topBars(true);view.append(artBlock(IMG.ji,false));
+ topBars(true);view.append(artBlock("assets/cw3_moon.jpg",false));
  var wrap=el("div","chatWrap");
- var hd=el("div","chatHead");var av=el("img","avatar");av.src="assets/yi_baitou.jpg";av.alt="杜甫像";hd.append(av);
+ var hd=el("div","chatHead");var av=el("img","avatar");av.src="assets/cw3_dufu.jpg";av.alt="杜甫像";hd.append(av);
  var wb=el("div","whoBox");wb.append(el("div","kick","困居长安的白头诗人 · 陪你再读《春望》"));var h=el("h2","","杜甫智能体<small>试行</small>");wb.append(h);wb.append(el("div","line2","自由输入 · 问诗问长安问心事都可以"));hd.append(wb);
  var back=el("button","ghost","回看手记");back.type="button";back.onclick=function(){S.phase="cert";save();render()};hd.append(back);wrap.append(hd);
  var log=el("div","chatLog");log.id="chatLog";wrap.append(log);
